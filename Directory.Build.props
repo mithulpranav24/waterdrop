@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <!-- Product & Open-Source Metadata -->
+    <Product>WaterDrop</Product>
+    <Authors>Mithul Pranav and WaterDrop Contributors</Authors>
+    <Company>WaterDrop</Company>
+    <Copyright>Copyright (c) 2026 Mithul Pranav</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/mithulpranav24/waterdrop</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/mithulpranav24/waterdrop</PackageProjectUrl>
+
+    <!-- Language & Compiler Defaults -->
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- Deterministic & Strict CI Builds -->
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

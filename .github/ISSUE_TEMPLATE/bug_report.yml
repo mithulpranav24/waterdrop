@@ -1,0 +1,79 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in WaterDrop
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill in the details below so we can reproduce and fix it quickly.
+
+  - type: input
+    id: version
+    attributes:
+      label: WaterDrop Version
+      description: Which version or commit of WaterDrop are you running?
+      placeholder: "e.g. v1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows-version
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (24H2 / 25H2+)
+        - Windows 11 (22H2 / 23H2)
+        - Windows 10 (22H2)
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection-mode
+    attributes:
+      label: Connection Mode
+      description: How were the two PCs connected?
+      options:
+        - Direct Ethernet cable (APIPA 169.254.x.x)
+        - Ethernet via router / switch
+        - Windows Mobile Hotspot
+        - Same Wi-Fi network
+        - Mixed (Ethernet + Wi-Fi)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      value: |
+        1. Open WaterDrop on both laptops
+        2. Connect via ...
+        3. Select ...
+        4. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Screenshots
+      description: Paste any relevant logs or drag-and-drop screenshots here.
+      render: text

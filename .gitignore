@@ -1,0 +1,60 @@
+## Visual Studio / .NET / WinUI 3
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+ARM64/
+[Aa][Rr][Mm]/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet & Build outputs
+*.nupkg
+*.snupkg
+*.vsix
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+publish/
+TestResults/
+coverage*/
+
+# WinUI / AppX / MSIX / Inno Setup
+AppPackages/
+BundleArtifacts/
+*.appx
+*.msix
+*.appxsym
+*.appxupload
+installer/output/
+*.exe
+!tools/*.exe
+
+# User-specific & IDE files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.rsuser
+.idea/
+*.swp
+*~
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

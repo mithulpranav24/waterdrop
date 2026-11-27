@@ -1,0 +1,32 @@
+name: PR Title Lint
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional-pr-title:
+    name: Enforce Conventional Commit PR Title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR title
+        shell: pwsh
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          $pattern = '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: [a-z0-9].*$'
+          if ($env:PR_TITLE -notmatch $pattern -or $env:PR_TITLE.Length -gt 72 -or $env:PR_TITLE.EndsWith('.')) {
+            Write-Error @"
+          PR title must follow Conventional Commits (e.g. 'feat(transfer): add recursive folder streaming').
+          Received: '$($env:PR_TITLE)'
+          Rules:
+            - Format: <type>(<scope>): <summary> (scope optional, lowercase)
+            - Allowed types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+            - Lowercase imperative summary, max 72 characters total, no trailing period.
+          "@
+            exit 1
+          }
+          Write-Host "PR title is valid: $($env:PR_TITLE)"

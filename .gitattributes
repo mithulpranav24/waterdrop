@@ -1,0 +1,32 @@
+# Auto-detect text files and normalize line endings to LF in the repository
+* text=auto eol=lf
+
+# Windows / .NET project & script files that prefer CRLF on Windows checkouts
+*.sln     text eol=crlf
+*.slnx    text eol=crlf
+*.csproj  text eol=crlf
+*.props   text eol=crlf
+*.targets text eol=crlf
+*.xaml    text eol=crlf
+*.iss     text eol=crlf
+*.ps1     text eol=crlf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+
+# Standard text files
+*.cs      text diff=csharp
+*.md      text diff=markdown
+*.json    text
+*.yml     text
+*.yaml    text
+
+# Binary files
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.ico     binary
+*.svg     text
+*.pfx     binary
+*.snk     binary
+*.exe     binary
+*.dll     binary
