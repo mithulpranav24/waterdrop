@@ -61,7 +61,7 @@ jobs:
 
       - name: Upload test results
         if: always() && steps.sln.outputs.exists == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: "**/TestResults/*.trx"
