@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+  x:Class="WaterDrop.App.Controls.SpeedUnitToggle"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Border
+    Padding="3"
+    Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+    BorderThickness="1"
+    CornerRadius="8">
+    <StackPanel Orientation="Horizontal" Spacing="2">
+      <Button
+        x:Name="MbPerSecButton"
+        MinWidth="58"
+        Padding="12,5"
+        BorderThickness="0"
+        Click="MbPerSec_Click"
+        CornerRadius="6"
+        FontSize="13">
+        <TextBlock x:Name="MbPerSecLabel" Text="MB/s" />
+      </Button>
+      <Button
+        x:Name="MbpsButton"
+        MinWidth="58"
+        Padding="12,5"
+        BorderThickness="0"
+        Click="Mbps_Click"
+        CornerRadius="6"
+        FontSize="13">
+        <TextBlock x:Name="MbpsLabel" Text="Mbps" />
+      </Button>
+    </StackPanel>
+  </Border>
+</UserControl>

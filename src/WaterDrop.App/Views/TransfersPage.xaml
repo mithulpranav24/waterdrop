@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+  x:Class="WaterDrop.App.Views.TransfersPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:controls="using:WaterDrop.App.Controls"
+  xmlns:vm="using:WaterDrop.App.ViewModels">
+  <ScrollViewer Padding="28,20,28,28">
+    <StackPanel Spacing="20">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+        <StackPanel Spacing="4">
+          <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="Transfers" />
+          <TextBlock
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="Live speed telemetry, throughput graphs, and persistent transfer history." />
+        </StackPanel>
+
+        <controls:SpeedUnitToggle
+          Grid.Column="1"
+          VerticalAlignment="Center"
+          PreferMbps="{x:Bind ViewModel.PreferMbps, Mode=TwoWay}" />
+
+        <Button
+          Grid.Column="2"
+          VerticalAlignment="Center"
+          Command="{x:Bind ViewModel.ClearCompletedCommand}">
+          <TextBlock Text="Clear Completed" />
+        </Button>
+      </Grid>
+
+      <Border
+        Padding="28"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8"
+        Visibility="{x:Bind ViewModel.HasNoTransfers, Mode=OneWay}">
+        <StackPanel HorizontalAlignment="Center" Spacing="8">
+          <FontIcon
+            FontSize="28"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Glyph="&#xE8AB;" />
+          <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Text="No transfers yet" />
+          <TextBlock
+            HorizontalAlignment="Center"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="Send files from Send &amp; Nearby or receive from another WaterDrop device." />
+        </StackPanel>
+      </Border>
+
+      <ItemsControl ItemsSource="{x:Bind ViewModel.Transfers}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="12" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:TransferItemViewModel">
+            <Border
+              Padding="18"
+              Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+              BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+              BorderThickness="1"
+              CornerRadius="8">
+              <StackPanel Spacing="12">
+                <!-- Card Header -->
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                  <FontIcon VerticalAlignment="Center" FontSize="20" Glyph="{x:Bind DirectionGlyph}" />
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock FontWeight="SemiBold" Style="{ThemeResource BodyStrongTextBlockStyle}" Text="{x:Bind HeaderText, Mode=OneWay}" />
+                    <TextBlock
+                      Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                      Style="{ThemeResource CaptionTextBlockStyle}"
+                      Text="{x:Bind StateLabel, Mode=OneWay}" />
+                  </StackPanel>
+                  <Button
+                    Grid.Column="2"
+                    Command="{x:Bind OpenFolderCommand}"
+                    Visibility="{x:Bind CanOpenFolder, Mode=OneWay}">
+                    <TextBlock Text="Open Folder" />
+                  </Button>
+                  <Button
+                    Grid.Column="3"
+                    Command="{x:Bind CancelCommand}"
+                    Visibility="{x:Bind IsActive, Mode=OneWay}">
+                    <TextBlock Text="Cancel" />
+                  </Button>
+                </Grid>
+
+                <!-- Progress Bar -->
+                <ProgressBar Maximum="100" Minimum="0" Value="{x:Bind ProgressPercentage, Mode=OneWay}" />
+
+                <!-- Speed Graph -->
+                <controls:SpeedSparkline
+                  PreferMbps="{x:Bind PreferMbps, Mode=OneWay}"
+                  SampleVersion="{x:Bind SampleVersion, Mode=OneWay}"
+                  Samples="{x:Bind SpeedSamples}" />
+
+                <!-- Primary Summary Row -->
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+                  <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{ThemeResource CaptionTextBlockStyle}"
+                    Text="{x:Bind BytesSummary, Mode=OneWay}" />
+                  <TextBlock
+                    Grid.Column="1"
+                    FontWeight="SemiBold"
+                    Foreground="{ThemeResource TextFillColorPrimaryBrush}"
+                    Style="{ThemeResource CaptionTextBlockStyle}"
+                    Text="{x:Bind SpeedDisplay, Mode=OneWay}" />
+                  <TextBlock
+                    Grid.Column="2"
+                    FontWeight="SemiBold"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{ThemeResource CaptionTextBlockStyle}"
+                    Text="{x:Bind EtaDisplay, Mode=OneWay}" />
+                </Grid>
+
+                <!-- Detailed Speed & Timing Telemetry -->
+                <Border
+                  Padding="12,8"
+                  Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                  CornerRadius="6">
+                  <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" RowSpacing="6" ColumnSpacing="12">
+                    <StackPanel Spacing="1">
+                      <TextBlock Foreground="{ThemeResource TextFillColorTertiaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" Text="Avg Speed" />
+                      <TextBlock FontWeight="SemiBold" Style="{ThemeResource CaptionTextBlockStyle}" Text="{x:Bind AvgSpeedDisplay, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="1">
+                      <TextBlock Foreground="{ThemeResource TextFillColorTertiaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" Text="Peak Speed" />
+                      <TextBlock FontWeight="SemiBold" Style="{ThemeResource CaptionTextBlockStyle}" Text="{x:Bind PeakSpeedDisplay, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="1">
+                      <TextBlock Foreground="{ThemeResource TextFillColorTertiaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" Text="Min Speed" />
+                      <TextBlock FontWeight="SemiBold" Style="{ThemeResource CaptionTextBlockStyle}" Text="{x:Bind MinSpeedDisplay, Mode=OneWay}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Spacing="1">
+                      <TextBlock Foreground="{ThemeResource TextFillColorTertiaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" Text="Started" />
+                      <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="{x:Bind StartTimeText, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Spacing="1">
+                      <TextBlock Foreground="{ThemeResource TextFillColorTertiaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" Text="Ended" />
+                      <TextBlock Style="{ThemeResource CaptionTextBlockStyle}" Text="{x:Bind EndTimeText, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="2" Spacing="1">
+                      <TextBlock Foreground="{ThemeResource TextFillColorTertiaryBrush}" Style="{ThemeResource CaptionTextBlockStyle}" Text="Time to Transfer" />
+                      <TextBlock FontWeight="SemiBold" Style="{ThemeResource CaptionTextBlockStyle}" Text="{x:Bind DurationText, Mode=OneWay}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+
+                <TextBlock
+                  Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                  Style="{ThemeResource CaptionTextBlockStyle}"
+                  Text="{x:Bind CurrentFile, Mode=OneWay}"
+                  TextTrimming="CharacterEllipsis" />
+
+                <TextBlock
+                  Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                  Style="{ThemeResource CaptionTextBlockStyle}"
+                  Text="{x:Bind StatusMessage, Mode=OneWay}"
+                  TextWrapping="Wrap"
+                  Visibility="{x:Bind HasStatusMessage, Mode=OneWay}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</Page>

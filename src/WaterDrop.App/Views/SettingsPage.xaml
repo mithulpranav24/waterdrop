@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+  x:Class="WaterDrop.App.Views.SettingsPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:controls="using:WaterDrop.App.Controls"
+  xmlns:views="using:WaterDrop.App.Views"
+  xmlns:vm="using:WaterDrop.App.ViewModels">
+  <ScrollViewer Padding="28,20,28,28">
+    <StackPanel Spacing="20">
+      <StackPanel Spacing="4">
+        <TextBlock Style="{ThemeResource TitleTextBlockStyle}" Text="Settings" />
+        <TextBlock
+          Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+          Text="Configure device identity, updates, privacy preferences, and inspect active network links." />
+      </StackPanel>
+
+      <!-- Device & Storage -->
+      <Border
+        Padding="20"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8">
+        <StackPanel Spacing="14">
+          <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Identity &amp; Storage" />
+
+          <TextBox
+            Header="Device Name"
+            PlaceholderText="Enter name visible to nearby PCs"
+            Text="{x:Bind ViewModel.DeviceName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <TextBox
+              Header="Default Save Folder"
+              Text="{x:Bind ViewModel.DefaultSaveFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Grid.Column="1" VerticalAlignment="Bottom" Click="BrowseFolder_Click">
+              <TextBlock Text="Browse..." />
+            </Button>
+            <Button
+              Grid.Column="2"
+              VerticalAlignment="Bottom"
+              Command="{x:Bind ViewModel.OpenSaveFolderCommand}">
+              <TextBlock Text="Open" />
+            </Button>
+          </Grid>
+
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Command="{x:Bind ViewModel.SaveSettingsCommand}" Style="{ThemeResource AccentButtonStyle}">
+              <TextBlock Text="Save Changes" />
+            </Button>
+            <TextBlock
+              VerticalAlignment="Center"
+              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+              Text="{x:Bind ViewModel.SaveFeedback, Mode=OneWay}" />
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Style="{ThemeResource BodyTextBlockStyle}" Text="Speed Display Unit" />
+            <controls:SpeedUnitToggle
+              HorizontalAlignment="Left"
+              PreferMbps="{x:Bind ViewModel.PreferMbps, Mode=TwoWay}" />
+          </StackPanel>
+
+          <TextBlock
+            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+            IsTextSelectionEnabled="True"
+            Style="{ThemeResource CaptionTextBlockStyle}"
+            Text="{x:Bind views:SettingsPage.FormatDeviceId(ViewModel.DeviceIdText), Mode=OneWay}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Updates & About -->
+      <Border
+        Padding="20"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2">
+              <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Updates &amp; About" />
+              <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{ThemeResource CaptionTextBlockStyle}"
+                Text="{x:Bind ViewModel.VersionBanner, Mode=OneWay}" />
+            </StackPanel>
+            <Button
+              Grid.Column="1"
+              VerticalAlignment="Center"
+              Command="{x:Bind ViewModel.CheckForUpdatesCommand}"
+              IsEnabled="{x:Bind ViewModel.CanCheckForUpdates, Mode=OneWay}">
+              <TextBlock Text="Check for Updates" />
+            </Button>
+          </Grid>
+
+          <ToggleSwitch
+            Header="Check for updates automatically on startup"
+            IsOn="{x:Bind ViewModel.AutoCheckUpdates, Mode=TwoWay}"
+            OffContent="Manual checks only"
+            OnContent="Enabled" />
+
+          <ToggleSwitch
+            Header="Automatically download &amp; install verified updates"
+            IsOn="{x:Bind ViewModel.AutoInstallUpdates, Mode=TwoWay}"
+            OffContent="Ask before installing"
+            OnContent="Auto-update enabled" />
+
+          <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.HasUpdateStatus, Mode=OneWay}">
+            <TextBlock
+              Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+              Text="{x:Bind ViewModel.UpdateStatusMessage, Mode=OneWay}"
+              TextWrapping="Wrap" />
+            <ProgressBar
+              Maximum="100"
+              Minimum="0"
+              Value="{x:Bind ViewModel.UpdateDownloadProgress, Mode=OneWay}"
+              Visibility="{x:Bind ViewModel.IsUpdateDownloadInProgress, Mode=OneWay}" />
+            <Button
+              Command="{x:Bind ViewModel.InstallAvailableUpdateCommand}"
+              Style="{ThemeResource AccentButtonStyle}"
+              Visibility="{x:Bind ViewModel.HasAvailableUpdate, Mode=OneWay}">
+              <TextBlock Text="{x:Bind ViewModel.InstallUpdateButtonText, Mode=OneWay}" />
+            </Button>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Command="{x:Bind ViewModel.OpenGitHubRepoCommand}">
+              <TextBlock Text="GitHub Repository" />
+            </Button>
+            <Button Command="{x:Bind ViewModel.OpenReportIssueCommand}">
+              <TextBlock Text="Report an Issue" />
+            </Button>
+            <Button Command="{x:Bind ViewModel.OpenReleasesPageCommand}">
+              <TextBlock Text="Releases" />
+            </Button>
+            <Button Command="{x:Bind ViewModel.OpenSecurityPolicyCommand}">
+              <TextBlock Text="Security Policy" />
+            </Button>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Network & Firewall Diagnostics -->
+      <Border
+        Padding="20"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2">
+              <TextBlock Style="{ThemeResource SubtitleTextBlockStyle}" Text="Network &amp; Firewall Diagnostics" />
+              <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{ThemeResource CaptionTextBlockStyle}"
+                Text="{x:Bind ViewModel.PortsSummary, Mode=OneWay}" />
+            </StackPanel>
+            <Button Grid.Column="1" VerticalAlignment="Center" Command="{x:Bind ViewModel.RefreshDiagnosticsCommand}">
+              <TextBlock Text="Rescan" />
+            </Button>
+          </Grid>
+
+          <InfoBar
+            IsClosable="False"
+            IsOpen="True"
+            Message="Allow WaterDrop through Windows Defender Firewall when prompted on first launch. If nearby PCs do not appear, ensure your Ethernet, Hotspot, or Wi-Fi profile is set to Private or permit inbound UDP/TCP for WaterDrop."
+            Severity="Informational" />
+
+          <TextBlock
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="No active eligible IPv4 adapters detected."
+            Visibility="{x:Bind ViewModel.HasNoAdapters, Mode=OneWay}" />
+
+          <ItemsControl ItemsSource="{x:Bind ViewModel.Adapters}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="6" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:AdapterInfoViewModel">
+                <Border
+                  Padding="12,8"
+                  Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                  CornerRadius="6">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Spacing="2">
+                      <TextBlock FontWeight="SemiBold" Text="{x:Bind Name}" />
+                      <TextBlock
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{ThemeResource CaptionTextBlockStyle}"
+                        Text="{x:Bind Description}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Right" Spacing="2">
+                      <TextBlock HorizontalAlignment="Right" FontWeight="SemiBold" Text="{x:Bind Badge}" />
+                      <TextBlock
+                        HorizontalAlignment="Right"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Style="{ThemeResource CaptionTextBlockStyle}"
+                        Text="{x:Bind IpAddress}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</Page>
