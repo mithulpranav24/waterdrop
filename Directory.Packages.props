@@ -4,6 +4,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Package versions will be added here when WaterDrop projects are created -->
+    <!-- WinUI 3 & Windows App SDK -->
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+
+    <!-- MVVM & Dependency Injection -->
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+
+    <!-- Core Hashing -->
+    <PackageVersion Include="System.IO.Hashing" Version="10.0.15" />
+
+    <!-- Testing -->
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
   </ItemGroup>
 </Project>
